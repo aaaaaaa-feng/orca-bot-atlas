@@ -1,0 +1,75 @@
+{
+  "manifestVersion": 2,
+  "execution": "trusted-worker",
+  "id": "bot-atlas",
+  "name": "Bot Atlas",
+  "version": "0.1.0",
+  "description": "macOS 状态栏菜单，按业务与账号整理本机 Bot，跳转待答和有更新的会话。点击后使用本机 Orca CLI 与系统菜单。",
+  "engines": {
+    "orca": ">=1.4.312"
+  },
+  "pluginApi": 1,
+  "main": "plugin/main.mjs",
+  "contributes": {
+    "commands": [
+      {
+        "id": "atlas-menu",
+        "title": "Bot Atlas · 分组菜单"
+      },
+      {
+        "id": "atlas-sync",
+        "title": "Bot Atlas · 刷新本机 Bot 和会话"
+      },
+      {
+        "id": "atlas-wait",
+        "title": "Bot Atlas · 最早待答"
+      },
+      {
+        "id": "atlas-update",
+        "title": "Bot Atlas · 最早有更新"
+      },
+      {
+        "id": "atlas-pause",
+        "title": "Bot Atlas · 暂停跟踪并清空本次会话索引"
+      }
+    ],
+    "events": [
+      {
+        "on": "agent.status.changed"
+      }
+    ],
+    "statusBarItems": [
+      {
+        "id": "atlas",
+        "text": "Bots",
+        "icon": "layers",
+        "tooltip": "Bot Atlas · 点击读取本机 Bot 并打开菜单",
+        "command": "atlas-menu",
+        "alignment": "left"
+      },
+      {
+        "id": "wait",
+        "text": "待答",
+        "icon": "warning",
+        "tone": "warning",
+        "command": "atlas-wait",
+        "alignment": "left"
+      },
+      {
+        "id": "update",
+        "text": "更新",
+        "icon": "bell",
+        "command": "atlas-update",
+        "alignment": "left"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "storage:own"
+    },
+    {
+      "kind": "agent:read"
+    }
+  ]
+}
